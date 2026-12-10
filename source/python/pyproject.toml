@@ -1,0 +1,23 @@
+[project]
+name = "vizu"
+version = "0.1.0"
+description = "Python API for the GiriBio3DViz molecular viewer: scene links and a Jupyter widget"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+notebook = ["anywidget>=0.9"]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["vizu"]
+
+[tool.setuptools.package-data]
+vizu = ["widget.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

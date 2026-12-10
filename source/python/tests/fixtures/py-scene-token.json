@@ -1,0 +1,80 @@
+{
+ "token": "z.jZJBboMwEEWvgtytkSAprcodusuqFQvHTIgVY1tjk4Yi7t4xkAQpUpXdzDP-_8-YgUnRAgpWDsxZr4KyhpXfrxnfZvwjqzgLAhsIxAr-xt8JdI6ajOc8q0bOpG1bMMETo7OTMjUr2Vn9dqmXYIBx1kKY5BtqUQSL1w9cH47kRhYqaCD6-ZUnAdAI7BPSdRoujCycwKs-gkPw5Cdi0AgHSqCj5q1gL3VRQJaxW5zOqIPFNmqp2GNOZx40yHncWE8oYCdDhzGLjyD0LtZ7oXUqTJ36oOSJZFamiwWJxTXcLTaPFpt_LHyHByGBjdXq2jwfXNzkVCsR-aTVCkNR4nW4RLJsrVSGqlloCbKMpsUeNLW76TVTrRrhIbl__pAsDvmMs-tbqwdndU-_UfKjwlGZpEjsIbHYCKPkuI6yWUV54uZjqmqF5vXM0tPz2Q5plHJhxW5b3Bfs6n1KeIwKZ0A_vUo-_gE",
+ "scene": {
+  "kind": "vizu-scene",
+  "version": 1,
+  "meta": {
+   "generator": "vizu-python",
+   "title": "MZ1 ternary complex"
+  },
+  "structures": [
+   {
+    "id": "s1",
+    "source": {
+     "type": "pdb-id",
+     "id": "5T35"
+    }
+   }
+  ],
+  "selections": [
+   {
+    "id": "sel1",
+    "label": "Target-ligase interface",
+    "structure": "s1",
+    "expr": {
+     "dialect": "semantic",
+     "text": "ternary:interface"
+    }
+   },
+   {
+    "id": "sel2",
+    "label": "pymol{polymer within 5 of organic}",
+    "structure": "s1",
+    "expr": {
+     "dialect": "semantic",
+     "text": "pymol{polymer within 5 of organic}"
+    }
+   }
+  ],
+  "representations": [
+   {
+    "id": "r1",
+    "structure": "s1",
+    "selection": "sel1",
+    "type": "ball-and-stick",
+    "color": {
+     "kind": "uniform",
+     "color": "#d55e00"
+    }
+   },
+   {
+    "id": "r2",
+    "structure": "s1",
+    "selection": "sel2",
+    "type": "surface",
+    "color": {
+     "kind": "element"
+    }
+   }
+  ],
+  "parts": [],
+  "camera": {
+   "position": [
+    40,
+    30,
+    90
+   ],
+   "target": [
+    5,
+    6,
+    7
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "comments": []
+ }
+}

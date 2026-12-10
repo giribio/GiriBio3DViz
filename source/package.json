@@ -1,0 +1,23 @@
+{
+  "name": "vizu",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @vizu/web",
+    "build": "npm run build -w @vizu/web",
+    "desktop": "npm run build -w @vizu/web && npm run start -w @vizu/desktop",
+    "test": "vitest run",
+    "test:compat": "playwright test",
+    "typecheck": "tsc -b"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

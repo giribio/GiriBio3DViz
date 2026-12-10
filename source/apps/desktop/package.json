@@ -1,0 +1,15 @@
+{
+  "name": "@vizu/desktop",
+  "version": "0.0.0",
+  "productName": "GiriBio3DViz",
+  "description": "GiriBio3DViz: 3D molecular viewer (desktop)",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron . --prod",
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

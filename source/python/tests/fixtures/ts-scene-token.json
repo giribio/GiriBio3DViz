@@ -1,0 +1,63 @@
+{
+ "token": "z.ZZHLasMwEEV_xUy3CshOmhDtAqXL0n3wQpEmtqheSHIeDf73MnaTBrqbuYzuuTO6gZIOkwRxgxiyKSZ4EPuas4azNW8ZFJk6LCD2nHFGwhCnpma8HRmo4Bz6kkHsWwZfxmsQcDLfwyIr9AgMHJbJvkOPSZaQ7gNnPACDYopFELCzsZfvweoqvi6rsyl9VXqs3j52i4Px2viu0sFJ46vedL01XV9Qw8ggynTHJ4wJM_oiaQ8Sb6CCJeSjgBfON82hgUfawZtjSI68DPWpBgYZLar5GlRPUkmDKkOitJmEco1UK5lKCB7G9unZDMdLnNjaSNJBQLy6YOktXqhNmE21XS2abfPg_-KsPKAFAc8XUCHh_yQT-C7N4NmIbFzQZFMzyGFICimOVApznpf75Kv1cvO3jaR_OAarYSTfE6Z5sB5_AA",
+ "scene": {
+  "camera": {
+   "position": [
+    10,
+    20,
+    60
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "comments": [],
+  "kind": "vizu-scene",
+  "meta": {
+   "generator": "vizu-web",
+   "title": "AlphaFold p53 with the DNA-binding domain highlighted"
+  },
+  "parts": [],
+  "representations": [
+   {
+    "color": {
+     "color": "#0072b2",
+     "kind": "uniform"
+    },
+    "id": "r1",
+    "selection": "sel1",
+    "structure": "s1",
+    "type": "cartoon"
+   }
+  ],
+  "selections": [
+   {
+    "expr": {
+     "dialect": "pymol",
+     "text": "resi 94-292"
+    },
+    "id": "sel1",
+    "label": "DNA-binding core",
+    "structure": "s1"
+   }
+  ],
+  "structures": [
+   {
+    "id": "s1",
+    "model": 1,
+    "source": {
+     "accession": "P04637",
+     "type": "alphafold"
+    }
+   }
+  ],
+  "version": 1
+ }
+}

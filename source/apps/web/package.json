@@ -1,0 +1,27 @@
+{
+  "name": "@vizu/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node ../../scripts/copy-mediapipe.mjs",
+    "dev": "vite --port 5173 --strictPort",
+    "prebuild": "node ../../scripts/copy-mediapipe.mjs",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.21",
+    "@vizu/antibody": "*",
+    "@vizu/chem": "*",
+    "@vizu/core": "*",
+    "@vizu/interactions": "*",
+    "@vizu/render-profile": "*",
+    "@vizu/scene": "*",
+    "@vizu/ternary": "*",
+    "@vizu/gestures": "*"
+  },
+  "devDependencies": {
+    "sass": "^1.108.1"
+  }
+}
