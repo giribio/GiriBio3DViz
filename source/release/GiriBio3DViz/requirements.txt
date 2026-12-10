@@ -1,0 +1,9 @@
+# GiriBio3DViz runtime dependencies (pip install -r requirements.txt).
+# The same list is in pyproject.toml; exact tested versions are in requirements-lock.txt.
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.9
+rdkit>=2024.9
+anarci>=2024.5
+pyhmmer>=0.11,<0.13
+posebusters>=0.6,<0.7

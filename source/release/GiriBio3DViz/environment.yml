@@ -1,0 +1,14 @@
+# conda / mamba environment for GiriBio3DViz
+#   conda env create -f environment.yml
+#   conda activate giribio3dviz
+#   python -m giribio3dviz            (from this folder)
+#
+# Python comes from conda-forge; everything else is installed with pip from PyPI (one source, so RDKit is not installed twice).
+name: giribio3dviz
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

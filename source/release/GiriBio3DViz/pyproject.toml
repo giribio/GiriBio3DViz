@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "giribio3dviz"
+version = "1.0.0"
+description = "3D molecular viewer for degraders, glues, antibodies, peptides and conjugates, with local chemistry, antibody numbering and PoseBusters pose checks"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Girinath G Pillai and contributors" }]
+requires-python = ">=3.10,<3.14"   # tested on 3.12
+keywords = ["molecular visualization", "PROTAC", "molecular glue", "antibody", "protein-ligand interactions", "Mol*", "RDKit", "PoseBusters"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+# Lower bounds are what the code needs; the exact versions it was tested with are in requirements-lock.txt.
+dependencies = [
+  "fastapi>=0.115",          # web service (MIT)
+  "uvicorn>=0.30",           # web server (BSD-3-Clause)
+  "pydantic>=2.9",           # request checking (MIT)
+  "rdkit>=2024.9",           # chemistry, 3D conformers (BSD-3-Clause)
+  "anarci>=2024.5",          # antibody numbering (BSD-3-Clause)
+  "pyhmmer>=0.11,<0.13",     # HMMER for ANARCI, also on Windows (MIT)
+  "posebusters>=0.6,<0.7",   # pose validity checks (BSD-3-Clause)
+]
+
+[project.optional-dependencies]
+# a picture rendered by the service when a computer cannot draw 3D; also needs a browser: `playwright install chromium`
+stills = ["playwright>=1.45"]
+test = ["pytest>=8"]
+
+[project.scripts]
+giribio3dviz = "giribio3dviz.__main__:main"
+
+[project.urls]
+Author-GitHub = "https://github.com/giribio"
+Author-LinkedIn = "https://www.linkedin.com/in/giribio"
+
+[tool.setuptools]
+packages = ["giribio3dviz", "vizu_numbering"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+giribio3dviz = ["web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
