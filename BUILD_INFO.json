@@ -1,0 +1,9 @@
+{
+  "name": "GiriBio3DViz",
+  "version": "1.0.0",
+  "built": "2026-12-10T08:50:53.686Z",
+  "node": "v26.13.0",
+  "viewerFiles": 14,
+  "thirdPartyPackages": 79,
+  "handModelSha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+}
