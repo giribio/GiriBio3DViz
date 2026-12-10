@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "giribio3dviz"
-version = "1.0.0"
+version = "1.0.1"
 description = "3D molecular viewer for degraders, glues, antibodies, peptides and conjugates, with local chemistry, antibody numbering and PoseBusters pose checks"
 readme = "README.md"
 license = { text = "MIT" }
@@ -44,7 +44,7 @@ Author-GitHub = "https://github.com/giribio"
 Author-LinkedIn = "https://www.linkedin.com/in/giribio"
 
 [tool.setuptools]
-packages = ["giribio3dviz", "vizu_numbering"]
+packages = ["giribio3dviz", "giribio3dviz.vizu_numbering"]
 include-package-data = true
 
 [tool.setuptools.package-data]

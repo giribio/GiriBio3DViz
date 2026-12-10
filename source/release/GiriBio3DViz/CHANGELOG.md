@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12-10)
+
+- Fix: the local service now lives inside the launcher package (`giribio3dviz/vizu_numbering`). In 1.0.0 it was a separate
+  top-level folder, and a copy of the release without that folder stopped at start with `No module named 'vizu_numbering'`.
+  A copy that lacks the service now says so in plain words.
+- `pip install .` installs the service as part of the `giribio3dviz` package.
+
 ## 1.0.0 (2026-12-10)
 
 First public release.

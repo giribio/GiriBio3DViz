@@ -7,7 +7,7 @@ pose checks.
 
 Developed with domain expertise from **Girinath G Pillai** ([GitHub](https://github.com/giribio) ·
 [LinkedIn](https://www.linkedin.com/in/giribio)) and with assistance from AI (Claude, by Anthropic).
-MIT licence. Version 1.0.0.
+MIT licence. Version 1.0.1.
 
 > **Install:** see [INSTALL.md](INSTALL.md). In short: install Python 3.12, then double-click `run-windows.bat`
 > (Windows) or `run-macos.command` (macOS), or run `sh run-unix.sh` (Linux). The first start sets everything up; your browser
@@ -45,7 +45,7 @@ Press **Ctrl K** in the app to find any feature by name. **Help ▸ About and cr
 |---|---|
 | `run-windows.bat`, `run-macos.command`, `run-unix.sh` | start GiriBio3DViz (the first run installs what it needs) |
 | `giribio3dviz/` | the launcher and the built viewer (`giribio3dviz/web`) |
-| `vizu_numbering/` | the local service |
+| `giribio3dviz/vizu_numbering/` | the local service |
 | `requirements.txt`, `environment.yml`, `pyproject.toml` | dependencies for pip, conda, or `pip install .` |
 | `requirements-lock.txt` | the exact versions this release was tested with |
 | `tests/` | tests of the release, the service and the published antibody CDRs |

@@ -17,13 +17,26 @@ for ext, kind in {".wasm": "application/wasm", ".js": "text/javascript", ".mjs":
     mimetypes.add_type(kind, ext)
 
 
+class IncompleteRelease(RuntimeError):
+    """a part of the release folder is missing"""
+
+
+def require_service() -> None:
+    """The service is the folder giribio3dviz/vizu_numbering; say plainly when a copy of the release lacks it."""
+    if not (Path(__file__).resolve().parent / "vizu_numbering" / "app.py").is_file():
+        raise IncompleteRelease(
+            "GiriBio3DViz is incomplete: the folder giribio3dviz/vizu_numbering (the local service) is missing.\n"
+            "Download or copy the whole release again (all folders), then start it again.")
+
+
 def create_app(web_dir: Path = WEB_DIR, public_url: str | None = None):
     """The service's FastAPI app with the viewer mounted at "/". `public_url` is where it will be reached (for server-side stills)."""
     if public_url:
         os.environ.setdefault("VIZU_VIEWER_URL", public_url)  # read by the service when it starts
     from fastapi.responses import HTMLResponse, Response
     from fastapi.staticfiles import StaticFiles
-    from vizu_numbering.app import app
+    require_service()
+    from .vizu_numbering.app import app
 
     index_file = web_dir / "index.html"
     if not index_file.is_file():

@@ -30,7 +30,8 @@ def check() -> int:
             print(f"  FAIL  {name}: {type(e).__name__}: {e}")
 
     print(f"GiriBio3DViz {__version__}, Python {sys.version.split()[0]}")
-    from .server import WEB_DIR
+    from .server import WEB_DIR, require_service
+    step("service files", lambda: require_service() or "giribio3dviz/vizu_numbering")
 
     def viewer() -> str:
         if not (WEB_DIR / "index.html").is_file():
@@ -38,10 +39,10 @@ def check() -> int:
         return f"{sum(1 for f in WEB_DIR.rglob('*') if f.is_file())} files in {WEB_DIR}"
     step("viewer files", viewer)
     step("web server (FastAPI, Uvicorn)", lambda: __import__("uvicorn").__version__)
-    step("RDKit: SMILES to 3D", lambda: f"{len(__import__('vizu_numbering.embed', fromlist=['embed3d']).embed3d('CC(=O)Nc1ccc(O)cc1', 2)['conformers'])} conformers of paracetamol")
+    step("RDKit: SMILES to 3D", lambda: f"{len(__import__('giribio3dviz.vizu_numbering.embed', fromlist=['embed3d']).embed3d('CC(=O)Nc1ccc(O)cc1', 2)['conformers'])} conformers of paracetamol")
 
     def numbering() -> str:
-        from vizu_numbering.engine import number_sequences
+        from .vizu_numbering.engine import number_sequences
         vh = "EVQLVESGGGLVQPGGSLRLSCAASGFNIKDTYIHWVRQAPGKGLEWVARIYPTNGYTRYADSVKGRFTISADTSKNTAYLQMNSLRAEDTAVYYCSRWGGDGFYAMDYWGQGTLVTVSS"
         (r,) = number_sequences([("vh", vh)], "imgt")
         cdr3 = r["domains"][0]["regions"]["CDR3"]["sequence"]
@@ -51,7 +52,7 @@ def check() -> int:
     step("ANARCI antibody numbering", numbering)
 
     def posebusters() -> str:
-        from vizu_numbering import posebusters_check as pb
+        from .vizu_numbering import posebusters_check as pb
         if not pb.available():
             raise ImportError("PoseBusters is not installed")
         return f"PoseBusters {pb.version()} importable"
@@ -84,8 +85,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     url = f"http://{'127.0.0.1' if a.host in ('0.0.0.0', '::') else a.host}:{a.port}/"
     import uvicorn
-    from .server import create_app
-    app = create_app(public_url=url.rstrip("/"))
+    from .server import IncompleteRelease, create_app
+    try:
+        app = create_app(public_url=url.rstrip("/"))
+    except (IncompleteRelease, FileNotFoundError) as e:
+        print(e)
+        return 1
     print(f"GiriBio3DViz {__version__} is running at {url}  (press Ctrl+C to stop)")
     if a.host not in ("127.0.0.1", "localhost", "::1"):
         print("Note: listening beyond this computer. Anyone who can reach this address can use the service.")

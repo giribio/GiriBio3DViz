@@ -1,4 +1,4 @@
-# Exact versions GiriBio3DViz 1.0.0 was tested with (Python 3.12, Windows 11): the runtime dependencies and theirs.
+# Exact versions GiriBio3DViz 1.0.1 was tested with (Python 3.12, Windows 11): the runtime dependencies and theirs.
 #   pip install -r requirements-lock.txt
 # If one of these has no build for your system or Python version, use requirements.txt instead.
 ANARCI==2026.2.13.2
